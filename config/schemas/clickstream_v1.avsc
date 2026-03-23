@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "ClickstreamEvent",
+  "namespace": "com.ecommerce.clickstream",
+  "doc": "A single user interaction event from the e-commerce platform.",
+  "fields": [
+    {"name": "event_id",    "type": "string",  "doc": "UUID for this event"},
+    {"name": "user_id",     "type": "string",  "doc": "User who triggered the event"},
+    {"name": "session_id",  "type": "string",  "doc": "Browser session identifier"},
+    {"name": "event_type",  "type": {"type": "enum", "name": "EventType",
+      "symbols": ["page_view", "add_to_cart", "remove_from_cart", "purchase", "search"]},
+      "doc": "Type of user action"},
+    {"name": "page_url",    "type": "string",  "doc": "URL of the page"},
+    {"name": "product_id",  "type": ["null", "string"], "default": null, "doc": "Product ID if applicable"},
+    {"name": "timestamp",   "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "Event time in ms"},
+    {"name": "user_agent",  "type": "string",  "doc": "Browser user agent string"},
+    {"name": "ip_address",  "type": "string",  "doc": "Client IP address"},
+    {"name": "metadata",    "type": {"type": "map", "values": "string"}, "default": {}, "doc": "Additional context"}
+  ]
+}

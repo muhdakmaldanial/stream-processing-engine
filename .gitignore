@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+data/warehouse.duckdb
+.pytest_cache/
+*.egg-info/
